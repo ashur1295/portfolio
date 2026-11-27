@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "SETUP.md", "firestore.rules", "storage.rules", "package.json", "package-lock.json", "README.md", ".firebaserc.example"],
+    "cleanUrls": true,
+    "headers": [
+      {"source":"/**", "headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"SAMEORIGIN"} ]},
+      {"source":"/admin.js", "headers":[{"key":"Cache-Control","value":"no-cache"}]},
+      {"source":"/firebase-config.js", "headers":[{"key":"Cache-Control","value":"no-cache"}]}
+    ],
+    "rewrites": [{"source":"/admin", "destination":"/admin.html"}]
+  },
+  "firestore": {"rules": "firestore.rules"},
+  "storage": {"rules": "storage.rules"}
+}
